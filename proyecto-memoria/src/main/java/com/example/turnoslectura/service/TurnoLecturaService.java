@@ -28,35 +28,51 @@ public class TurnoLecturaService {
     }
 
     public String agregar(String nombreAlumno, String libro, String turno) {
-        // TODO:
-        // 1. Validar que nombreAlumno no venga vacío.
-        // 2. Validar que libro no venga vacío.
-        // 3. Validar que turno no sea null.
-        // 4. Validar que no exista otro registro con el mismo nombre del alumno.
-        // 5. Crear el objeto TurnoLectura.
-        // 6. Guardarlo en repository.
-        // 7. Regresar null si todo salió bien, o un mensaje de error si algo falla.
-        return "Pendiente implementar método agregar en service";
+        if (nombreAlumno == null || nombreAlumno.trim().isEmpty()) return "El nombre es obligatorio.";
+        if (libro == null || libro.trim().isEmpty()) return "El libro es obligatorio.";
+        if (turno == null) return "Debe seleccionar un turno.";
+
+        // Validar que no esté repetido
+        if (repository.buscarPorNombreAlumno(nombreAlumno.trim()) != null) {
+            return "Ya existe un registro con ese nombre de alumno.";
+        }
+
+        TurnoLectura nuevo = new TurnoLectura(nombreAlumno.trim(), libro.trim(), turno);
+        repository.guardar(nuevo);
+        return null; // Éxito
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String libroNuevo, String turnoNuevo) {
-        // TODO:
-        // 1. Validar que nombreOriginal no sea null o vacío.
-        // 2. Buscar el registro original con repository.buscarPorNombreAlumno(nombreOriginal).
-        // 3. Si no existe, regresar mensaje de error.
-        // 4. Validar los nuevos datos.
-        // 5. Si el nombre cambió, validar que el nuevo nombre no esté repetido.
-        // 6. Modificar el objeto encontrado usando setters.
-        // 7. Regresar null si todo salió bien.
-        return "Pendiente implementar método actualizar en service";
+        if (nombreOriginal == null) return "Primero debe buscar o seleccionar un alumno.";
+
+        TurnoLectura registro = repository.buscarPorNombreAlumno(nombreOriginal);
+        if (registro == null) return "El registro original ya no existe.";
+
+        // Validar nuevos datos
+        if (nombreNuevo.trim().isEmpty() || libroNuevo.trim().isEmpty() || turnoNuevo == null) {
+            return "Todos los campos son obligatorios para actualizar.";
+        }
+
+        // Si el nombre cambió, revisar que el nuevo no esté ocupado por otro
+        if (!nombreOriginal.equalsIgnoreCase(nombreNuevo.trim())) {
+            if (repository.buscarPorNombreAlumno(nombreNuevo.trim()) != null) {
+                return "El nuevo nombre ya pertenece a otro registro.";
+            }
+        }
+
+        // Aplicar cambios
+        registro.setNombreAlumno(nombreNuevo.trim());
+        registro.setLibro(libroNuevo.trim());
+        registro.setTurno(turnoNuevo);
+        return null; // Éxito
     }
 
     public String eliminar(String nombreAlumno) {
-        // TODO:
-        // 1. Validar que nombreAlumno no venga vacío.
-        // 2. Intentar eliminar con repository.eliminarPorNombreAlumno(nombreAlumno.trim()).
-        // 3. Si no se pudo eliminar, regresar mensaje de error.
-        // 4. Si sí se eliminó, regresar null.
-        return "Pendiente implementar método eliminar en service";
+        if (nombreAlumno == null || nombreAlumno.trim().isEmpty()) return "Escriba el nombre del alumno a eliminar.";
+
+        boolean eliminado = repository.eliminarPorNombreAlumno(nombreAlumno.trim());
+        if (!eliminado) return "No se encontró el alumno para eliminar.";
+
+        return null; // Éxito
     }
 }
