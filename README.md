@@ -240,10 +240,10 @@ Revisar que en el FXML los `onAction` coincidan con los métodos del controller:
 - `#eliminar`
 - `#limpiar`
 
-## Entrega sugerida
+## Entrega
 Cada alumno debe:
 1. Clonar o descargar el proyecto
 2. Crear su propia rama con la nomenclatura solicitada
 3. Hacer sus cambios en esa rama
-4. Subir sus cambios al repositorio
-5. Entregar el nombre de su rama al profesor
+4. Entregar el nombre de su user de git al profesor, antes de subir cambios
+5. Subir sus cambios al repositorio
