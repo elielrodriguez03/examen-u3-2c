@@ -28,35 +28,73 @@ public class TurnoLecturaService {
     }
 
     public String agregar(String nombreAlumno, String libro, String turno) {
-        // TODO:
-        // 1. Validar que nombreAlumno no venga vacío.
-        // 2. Validar que libro no venga vacío.
-        // 3. Validar que turno no sea null.
-        // 4. Validar que no exista otro registro con el mismo nombre del alumno.
-        // 5. Crear el objeto TurnoLectura.
-        // 6. Guardarlo en repository.
-        // 7. Regresar null si todo salió bien, o un mensaje de error si algo falla.
-        return "Pendiente implementar método agregar en service";
+        try {
+            if (nombreAlumno == null || nombreAlumno.trim().isEmpty()) {
+                return "Error: Falta el nombre del alumno";
+            }
+            if (libro == null || libro.trim().isEmpty()) {
+                return "Error: Falta escribir el nombre del libro";
+            }
+            if (turno == null || turno.trim().isEmpty()) {
+                return "Error: debes seleccionar un turno";
+            }
+            TurnoLectura existente = repository.buscarPorNombreAlumno(nombreAlumno.trim());
+            if (existente != null) {
+                return "Error ya esta registrado este alumno: " + nombreAlumno.trim();
+            }
+            TurnoLectura nuevoTurno = new TurnoLectura(nombreAlumno.trim(), libro.trim(), turno.trim());
+            repository.guardar(nuevoTurno);
+            return null;
+        } catch (Exception e) {
+            return "Error: " + e.getMessage();
+        }
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String libroNuevo, String turnoNuevo) {
-        // TODO:
-        // 1. Validar que nombreOriginal no sea null o vacío.
-        // 2. Buscar el registro original con repository.buscarPorNombreAlumno(nombreOriginal).
-        // 3. Si no existe, regresar mensaje de error.
-        // 4. Validar los nuevos datos.
-        // 5. Si el nombre cambió, validar que el nuevo nombre no esté repetido.
-        // 6. Modificar el objeto encontrado usando setters.
-        // 7. Regresar null si todo salió bien.
-        return "Pendiente implementar método actualizar en service";
+        try {
+            if (nombreOriginal == null || nombreOriginal.trim().isEmpty()) {
+                return "Error: debe escribir un nombre";
+            }
+            TurnoLectura registro = repository.buscarPorNombreAlumno(nombreOriginal.trim());
+            if (registro == null) {
+                return "Error: no se encontró ningún registro";
+            }
+            if (nombreNuevo == null || nombreNuevo.trim().isEmpty()) {
+                return "Error: debe escribir el nuevo nombre";
+            }
+            if (libroNuevo == null || libroNuevo.trim().isEmpty()) {
+                return "Error: debe escribir el nuevo libro";
+            }
+            if (turnoNuevo == null || turnoNuevo.trim().isEmpty()) {
+                return "Error: debe escribir el nuevo turno";
+            }
+            if (!nombreOriginal.trim().equalsIgnoreCase(nombreNuevo.trim())) {
+                TurnoLectura posibleDuplicado = repository.buscarPorNombreAlumno(nombreNuevo.trim());
+                if (posibleDuplicado != null) {
+                    return "Error: ya esta registrado ese nombre" + nombreNuevo;
+                }
+            }
+            registro.setNombreAlumno(nombreNuevo.trim());
+            registro.setLibro(libroNuevo.trim());
+            registro.setTurno(turnoNuevo.trim());
+            return null;
+        } catch (Exception e) {
+            return "Error: " + e.getMessage();
+        }
     }
 
     public String eliminar(String nombreAlumno) {
-        // TODO:
-        // 1. Validar que nombreAlumno no venga vacío.
-        // 2. Intentar eliminar con repository.eliminarPorNombreAlumno(nombreAlumno.trim()).
-        // 3. Si no se pudo eliminar, regresar mensaje de error.
-        // 4. Si sí se eliminó, regresar null.
-        return "Pendiente implementar método eliminar en service";
+        try {
+            if (nombreAlumno == null || nombreAlumno.trim().isEmpty()) {
+                return "Error: escriba el nombre que desea eliminar";
+            }
+            boolean eliminado = repository.eliminarPorNombreAlumno(nombreAlumno.trim());
+            if (!eliminado) {
+                return "Error: no se encontró ningún alumno con ese nombre";
+            }
+            return null;
+        } catch (Exception e) {
+            return "Error: " + e.getMessage();
+        }
     }
 }
