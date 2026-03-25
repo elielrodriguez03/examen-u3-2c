@@ -54,40 +54,37 @@ public class TurnoLecturaService {
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String libroNuevo, String turnoNuevo) {
-        // TODO:
         // 1. Validar que nombreOriginal no sea null o vacío.
-        if(nombreOriginal == null || nombreOriginal.isBlank()){
+        if (nombreOriginal == null || nombreOriginal.isEmpty()) {
             return "Error";
         }
-        // 2. Buscar el registro original con repository.buscarPorNombreAlumno(nombreOriginal).
-        String nombre = repository.nombre(nombreOriginal);
-        if (!nombreNuevo.equals(nombre)){
-           return "Error";
-        }
+
+        // 2. Buscar el registro original con el repository.
+        TurnoLectura registroEncontrado = repository.buscarPorNombreAlumno(nombreOriginal);
+
         // 3. Si no existe, regresar mensaje de error.
-        // 4. Validar los nuevos datos.
-        if(nombreNuevo == null || nombreNuevo.isBlank()){
+        if (registroEncontrado == null) {
             return "Error";
         }
-        if(libroNuevo == null || libroNuevo.isBlank()){
+
+        // 4. Validar los nuevos datos (que no estén vacíos).
+        if (nombreNuevo == null || nombreNuevo.trim().isEmpty() ||
+                libroNuevo == null || libroNuevo.trim().isEmpty() || turnoNuevo == null) {
             return "Error";
         }
-        if (turnoNuevo == null){
-            return "Error";
-        }
-        // 5. Si el nombre cambió, validar que el nuevo nombre no esté repetido.
-        if (!nombreNuevo.equals(repository.nombre(nombreNuevo))){
-            return "Error";
-        }
-        // 6. Modificar el objeto encontrado usando setters.
-        repository.buscarPorNombreAlumno(nombreOriginal);
-        List<TurnoLectura> registros = repository.obtenerTodos();
-        for (int i = 0; i < registros.size(); i++) {
-            if (nombre.equals(nombreOriginal)){
-                buscarPorNombreAlumno(nombreOriginal);
-                registros.add(buscarPorNombreAlumno(nombreOriginal));
+
+        // 5. Si el nombre cambió, validar que el nuevo nombre no esté repetido por otro alumno.
+        if (!nombreOriginal.equalsIgnoreCase(nombreNuevo.trim())) {
+            if (repository.buscarPorNombreAlumno(nombreNuevo.trim()) != null) {
+                return "Error";
             }
         }
+
+        // 6. Modificar el objeto encontrado usando setters.
+        registroEncontrado.setNombreAlumno(nombreNuevo.trim());
+        registroEncontrado.setLibro(libroNuevo.trim());
+        registroEncontrado.setTurno(turnoNuevo);
+
         // 7. Regresar null si todo salió bien.
         return null;
     }
