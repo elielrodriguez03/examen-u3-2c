@@ -2,6 +2,8 @@ package com.example.turnoslectura.service;
 
 import com.example.turnoslectura.model.TurnoLectura;
 import com.example.turnoslectura.repository.TurnoLecturaRepository;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
 
 import java.util.List;
 
@@ -19,6 +21,7 @@ public class TurnoLecturaService {
         return repository.obtenerTodos();
     }
 
+
     // Método ejemplo resuelto.
     public TurnoLectura buscarPorNombreAlumno(String nombreAlumno) {
         if (nombreAlumno == null || nombreAlumno.trim().isEmpty()) {
@@ -27,7 +30,11 @@ public class TurnoLecturaService {
         return repository.buscarPorNombreAlumno(nombreAlumno.trim());
     }
 
-    public String agregar(String nombreAlumno, String libro, String turno) {
+    public boolean agregar(TextField nombreAlumno, TextField libro, ComboBox<String> turno) {
+        if (nombreAlumno == null || nombreAlumno.trim().isEmpty()) {
+            return null;
+        }
+        return repository.
         // TODO:
         // 1. Validar que nombreAlumno no venga vacío.
         // 2. Validar que libro no venga vacío.
@@ -39,7 +46,7 @@ public class TurnoLecturaService {
         return "Pendiente implementar método agregar en service";
     }
 
-    public String actualizar(String nombreOriginal, String nombreNuevo, String libroNuevo, String turnoNuevo) {
+    public boolean actualizar(String nombreOriginal, TextField nombreNuevo, TextField libroNuevo, ComboBox<String> turnoNuevo) {
         // TODO:
         // 1. Validar que nombreOriginal no sea null o vacío.
         // 2. Buscar el registro original con repository.buscarPorNombreAlumno(nombreOriginal).

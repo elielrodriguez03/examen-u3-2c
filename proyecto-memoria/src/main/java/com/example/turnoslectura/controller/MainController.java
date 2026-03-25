@@ -2,18 +2,16 @@ package com.example.turnoslectura.controller;
 
 import com.example.turnoslectura.model.TurnoLectura;
 import com.example.turnoslectura.service.TurnoLecturaService;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.util.List;
 
 public class MainController {
 
     @FXML
-    private TextField txtNombreAlumno;
+    private String txtNombreAlumno;
 
     @FXML
     private TextField txtLibro;
@@ -23,6 +21,27 @@ public class MainController {
 
     @FXML
     private ListView<String> lvRegistros;
+    
+    @FXML
+    private Button btnAgregar;
+
+    @FXML
+    private Button btnActualizar;
+    
+    @FXML
+    private Button btnEliminar;
+    
+    @FXML
+    private Button btnBuscar;
+    private final TurnoLecturaService service = new TurnoLecturaService();
+    private String NombreOriginal=null;
+    
+    @FXML
+    private void recargarListView(){
+        
+    }
+    
+
 
     private final TurnoLecturaService service = new TurnoLecturaService();
 
@@ -52,7 +71,19 @@ public class MainController {
     }
 
     @FXML
-    public void agregar() {
+    public void agregar(ActionEvent event) {
+        txtNombreAlumno.setText(lvRegistros.getAccessibleText());
+        txtLibro.setText(lvRegistros.getAccessibleText());
+        cbTurno.setValue(lvRegistros.getAccessibleText());
+        
+        if (service.agregar(txtNombreAlumno, txtLibro, cbTurno)){
+            mostrarMensaje("agregado", "gracias", Alert.AlertType.INFORMATION);
+            recargarListView();
+            limpiar();
+        }else {
+            mostrarMensaje("error", "no se agrego tu registro", Alert.AlertType.INFORMATION);
+        }
+        
         // TODO:
         // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
         // 2. Enviar esos datos al service.
@@ -61,6 +92,8 @@ public class MainController {
         // 5. Limpiar los controles.
         mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
     }
+    
+   
 
     @FXML
     public void buscar() {
@@ -73,16 +106,23 @@ public class MainController {
             return;
         }
 
-        txtNombreAlumno.setText(registro.getNombreAlumno());
-        txtLibro.setText(registro.getLibro());
-        cbTurno.setValue(registro.getTurno());
-
+       
         // Aquí se guarda la referencia lógica del registro original.
-        nombreOriginal = registro.getNombreAlumno();
     }
 
     @FXML
-    public void actualizar() {
+    public void actualizar(ActionEvent event) {
+        txtNombreAlumno.setText(lvRegistros.getAccessibleText());
+        txtLibro.setText(lvRegistros.getAccessibleText());
+        cbTurno.setValue(lvRegistros.getAccessibleText());
+        if (service.actualizar(nombreOriginal, txtNombreAlumno, txtLibro,cbTurno)){
+            mostrarMensaje("listo", "se actualizo", Alert.AlertType.INFORMATION);
+            recargarListView();
+            limpiar();
+            nombreOriginal=null;
+        }else 
+            mostrarMensaje("error", "no se actualizo", Alert.AlertType.ERROR);
+       
         // TODO:
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
         //
@@ -105,7 +145,11 @@ public class MainController {
     }
 
     @FXML
-    public void eliminar() {
+    public void eliminar(ActionEvent event) {
+        txtNombreAlumno=txtNombreAlumno.getBytes();
+
+        
+        
         // TODO:
         // DELETE elimina el registro existente, no solo lo limpia de pantalla.
         //
@@ -170,4 +214,9 @@ public class MainController {
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
+
+    public TurnoLecturaService getService() {
+        return service;
+    }
 }
+
