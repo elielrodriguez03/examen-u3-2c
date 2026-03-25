@@ -6,7 +6,7 @@ import com.example.turnoslectura.repository.TurnoLecturaRepository;
 import java.util.List;
 
 public class TurnoLecturaService {
-    private final TurnoLecturaRepository repository = new TurnoLecturaRepository();
+    private static final TurnoLecturaRepository repository = new TurnoLecturaRepository();
 
     // Arreglo obligatorio para cargar el ComboBox.
     private final String[] turnos = {"Mañana", "Tarde"};
@@ -27,16 +27,21 @@ public class TurnoLecturaService {
         return repository.buscarPorNombreAlumno(nombreAlumno.trim());
     }
 
-    public String agregar(String nombreAlumno, String libro, String turno) {
+    public static void agregar(String nombreAlumno, String libro, String turno) {
+        if (nombreAlumno==null || nombreAlumno.isEmpty()){
+            return ;
+        }
+        if (libro==null || libro.isEmpty()){
+            return;
+        }
+        if (turno==null || turno.isEmpty()){
+        }else {
+            TurnoLectura registros = new TurnoLectura(nombreAlumno,libro,turno);
+            repository.guardar(registros);
+        }
         // TODO:
-        // 1. Validar que nombreAlumno no venga vacío.
-        // 2. Validar que libro no venga vacío.
-        // 3. Validar que turno no sea null.
-        // 4. Validar que no exista otro registro con el mismo nombre del alumno.
-        // 5. Crear el objeto TurnoLectura.
-        // 6. Guardarlo en repository.
+
         // 7. Regresar null si todo salió bien, o un mensaje de error si algo falla.
-        return "Pendiente implementar método agregar en service";
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String libroNuevo, String turnoNuevo) {
@@ -51,12 +56,17 @@ public class TurnoLecturaService {
         return "Pendiente implementar método actualizar en service";
     }
 
-    public String eliminar(String nombreAlumno) {
+    public static String eliminar(String nombreAlumno) {
+        if (nombreAlumno==null || nombreAlumno.trim().isEmpty()){
+            return "ERROR, ingresa nombre de usuario para eliminar";
+        }else {
+            repository.eliminarPorNombreAlumno(nombreAlumno.trim());
+        }
+        return null;
         // TODO:
         // 1. Validar que nombreAlumno no venga vacío.
         // 2. Intentar eliminar con repository.eliminarPorNombreAlumno(nombreAlumno.trim()).
         // 3. Si no se pudo eliminar, regresar mensaje de error.
         // 4. Si sí se eliminó, regresar null.
-        return "Pendiente implementar método eliminar en service";
     }
 }
