@@ -26,7 +26,9 @@ public class MainController {
 
     private final TurnoLecturaService service = new TurnoLecturaService();
 
-    // Aquí se debe guardar el nombre original del registro encontrado.
+
+
+    // Aquí se debe guardar el nombre original del registro encontrado.k
     // Esta variable es importante para la actualización.
     private String nombreOriginal;
 
@@ -35,7 +37,7 @@ public class MainController {
         cargarTurnos();
         actualizarLista();
 
-        // Si el alumno selecciona un elemento del ListView,
+        // Si el alumno selecciona un elemento del ListView
         // también puede cargar sus datos en los mismos controles.
         lvRegistros.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
@@ -57,9 +59,22 @@ public class MainController {
         // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
         // 2. Enviar esos datos al service.
         // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
+
         // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
         // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+        String nombre = txtNombreAlumno.getText().trim();
+        String libro = txtLibro.getText().trim();
+        String turno = cbTurno.getValue();
+        String resultado= service.agregar(nombre,libro,turno);
+        if (resultado != null) {
+            mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+            return;
+
+        }
+        actualizarLista();
+        limpiar();
+
+
     }
 
     @FXML
@@ -83,44 +98,44 @@ public class MainController {
 
     @FXML
     public void actualizar() {
-        // TODO:
-        // UPDATE NO AGREGA UN REGISTRO NUEVO.
-        //
-        // Flujo esperado:
-        // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
-        // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
-        // 3. Después el usuario modifica los mismos controles: nombre, libro y turno.
-        // 4. Al presionar Actualizar, se manda al service:
-        //      - nombreOriginal
-        //      - el nuevo nombre escrito en txtNombreAlumno
-        //      - el nuevo libro escrito en txtLibro
-        //      - el nuevo turno del ComboBox
-        // 5. El service debe buscar en la lista el registro que coincida con nombreOriginal.
-        // 6. Si lo encuentra, debe cambiar sus datos.
-        // 7. Luego se debe refrescar el ListView y limpiar los controles.
-        //
-        // Importante:
-        // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
-        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
+        if (nombreOriginal == null) {
+            mostrarMensaje("Aviso", "Primero debes buscar o seleccionar un registro", Alert.AlertType.WARNING);
+            return;
+        }
+
+        String nombreNuevo = txtNombreAlumno.getText();
+        String libroNuevo = txtLibro.getText();
+        String turnoNuevo = cbTurno.getValue();
+
+        String resultado = service.actualizar(
+                nombreOriginal,
+                nombreNuevo,
+                libroNuevo,
+                turnoNuevo
+        );
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+            return;
+        }
+
+        actualizarLista();
+        limpiar();
     }
 
     @FXML
     public void eliminar() {
-        // TODO:
-        // DELETE elimina el registro existente, no solo lo limpia de pantalla.
-        //
-        // Flujo esperado:
-        // 1. Tomar el nombre del alumno desde txtNombreAlumno.
-        // 2. Mandarlo al service.
-        // 3. El service debe buscar ese nombre en la lista.
-        // 4. Si existe, eliminar el objeto de la lista.
-        // 5. Refrescar el ListView.
-        // 6. Limpiar los controles.
-        //
-        // Sugerencia:
-        // También puedes permitir que primero seleccionen un elemento del ListView
-        // y luego presionen Eliminar.
-        mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+        String nombre = txtNombreAlumno.getText();
+
+        String resultado = service.eliminar(nombre);
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+            return;
+        }
+
+        actualizarLista();
+        limpiar();
     }
 
     @FXML
