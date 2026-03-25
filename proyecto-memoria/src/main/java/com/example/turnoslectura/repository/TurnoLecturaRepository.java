@@ -28,6 +28,11 @@ public class TurnoLecturaRepository {
         return null;
     }
 
+    public void agregar(TurnoLectura turno) {
+      /*  TurnoLectura.add(turno);*/
+    }
+
+
     public boolean eliminarPorNombreAlumno(String nombreAlumno) {
         for (int i = 0; i < registros.size(); i++) {
             TurnoLectura actual = registros.get(i);
