@@ -55,11 +55,21 @@ public class MainController {
     public void agregar() {
         // TODO:
         // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
+        //String nombre = txtNombreAlumno.getText();
+        //String libro = txtLibro.getText();
+        //String turno = cbTurno.getValue();
         // 2. Enviar esos datos al service.
         // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
         // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
         // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+        try {
+            service.agregar(txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+            actualizarLista();
+            limpiar();
+        } catch (Exception e) {
+            mostrarMensaje("Error", "Hubo un error", Alert.AlertType.ERROR);
+        }
+        //mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
     }
 
     @FXML
@@ -120,7 +130,28 @@ public class MainController {
         // Sugerencia:
         // También puedes permitir que primero seleccionen un elemento del ListView
         // y luego presionen Eliminar.
-        mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+        /*
+        try {
+            String nombre = txtNombreAlumno.getText();
+
+            service.eliminar(nombre);
+
+            if (nombre.isBlank()) {
+                mostrarMensaje("Error","Escribe el nombre a eliminar", Alert.AlertType.ERROR);
+                return;
+            }
+
+
+
+            actualizarLista();
+            limpiar();
+
+        } catch (Exception e) {
+            mostrarMensaje("Error", "Hubo un error", Alert.AlertType.ERROR);
+        }
+
+         */
+        //mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
     }
 
     @FXML
@@ -163,7 +194,7 @@ public class MainController {
         }
     }
 
-    private void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {
+    public void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titulo);
         alert.setHeaderText(null);
