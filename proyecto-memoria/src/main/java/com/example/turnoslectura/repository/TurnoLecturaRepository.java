@@ -7,7 +7,6 @@ import java.util.List;
 
 public class TurnoLecturaRepository {
 
-    // Lista principal en memoria.
     private final List<TurnoLectura> registros = new ArrayList<>();
 
     public void guardar(TurnoLectura registro) {
@@ -29,9 +28,8 @@ public class TurnoLecturaRepository {
     }
 
     public void agregar(TurnoLectura turno) {
-      /*  TurnoLectura.add(turno);*/
+        registros.add(turno);
     }
-
 
     public boolean eliminarPorNombreAlumno(String nombreAlumno) {
         for (int i = 0; i < registros.size(); i++) {
