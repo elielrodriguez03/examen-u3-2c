@@ -10,6 +10,7 @@ public class TurnoLecturaService {
 
     // Arreglo obligatorio para cargar el ComboBox.
     private final String[] turnos = {"Mañana", "Tarde"};
+    TurnoLectura turno1= new TurnoLectura();
 
     public String[] obtenerTurnos() {
         return turnos;
@@ -28,6 +29,15 @@ public class TurnoLecturaService {
     }
 
     public String agregar(String nombreAlumno, String libro, String turno) {
+        if (nombreAlumno.isBlank() ||libro.isBlank() || turno==null ){
+            return "No se pudo agregar";
+        } else if (nombreAlumno.equalsIgnoreCase(nombreAlumno)) return "No se pudo agregar";
+        else {
+
+
+        }
+
+
         // TODO:
         // 1. Validar que nombreAlumno no venga vacío.
         // 2. Validar que libro no venga vacío.
@@ -40,6 +50,19 @@ public class TurnoLecturaService {
     }
 
     public String actualizar(String nombreOriginal, String nombreNuevo, String libroNuevo, String turnoNuevo) {
+          if (nombreOriginal!=null || nombreOriginal.isBlank()){
+              return "No se pudo actualizar";
+          }
+         String nombre1= String.valueOf(repository.buscarPorNombreAlumno(nombreOriginal));{
+              return "Error no se encontro el objeto";
+          }
+          if(nombre1==null || nombre1.isBlank()){
+              return "Error con los nuevos datos";
+
+        }
+
+
+
         // TODO:
         // 1. Validar que nombreOriginal no sea null o vacío.
         // 2. Buscar el registro original con repository.buscarPorNombreAlumno(nombreOriginal).

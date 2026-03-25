@@ -1,6 +1,7 @@
 package com.example.turnoslectura.controller;
 
 import com.example.turnoslectura.model.TurnoLectura;
+import com.example.turnoslectura.repository.TurnoLecturaRepository;
 import com.example.turnoslectura.service.TurnoLecturaService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -9,6 +10,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
 import java.util.List;
+import java.util.jar.Attributes;
 
 public class MainController {
 
@@ -24,11 +26,13 @@ public class MainController {
     @FXML
     private ListView<String> lvRegistros;
 
-    private final TurnoLecturaService service = new TurnoLecturaService();
+    String [] turno1={"Mañana","Tarde"};
+     public  TurnoLecturaService service = new TurnoLecturaService();
 
     // Aquí se debe guardar el nombre original del registro encontrado.
     // Esta variable es importante para la actualización.
     private String nombreOriginal;
+    TurnoLectura s1 = new TurnoLectura();
 
     @FXML
     public void initialize() {
@@ -52,14 +56,21 @@ public class MainController {
     }
 
     @FXML
-    public void agregar() {
-        // TODO:
-        // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
-        // 2. Enviar esos datos al service.
-        // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
-        // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
-        // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+    public void agregar(String nombre,String txtLibroo,String cmbTurnoo) {
+        TurnoLecturaRepository lectura;
+        lectura = TurnoLecturaRepository.class.cast(txtLibro.getText(), txtLibro.getText(), cbTurno.setItems);
+        if (nombre.equals(TurnoLectura.getNombreAlumno()) || txtLibroo.equals(TurnoLectura.getLibro()) || cbTurno.equals(s1.getTurno()))
+
+            txtNombreAlumno.setText(nombre);
+            // TODO:
+            // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
+            // 2. Enviar esos datos al service.
+            // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
+            // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
+            // 5. Limpiar los controles.
+
+
+            mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
     }
 
     @FXML
@@ -86,6 +97,8 @@ public class MainController {
         // TODO:
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
         //
+
+
         // Flujo esperado:
         // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
         // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
@@ -132,6 +145,7 @@ public class MainController {
         nombreOriginal = null;
     }
 
+
     // Método de ejemplo resuelto.
     // Recarga el contenido visual del ListView con lo que haya actualmente en la lista.
     private void actualizarLista() {
@@ -171,3 +185,6 @@ public class MainController {
         alert.showAndWait();
     }
 }
+
+
+
