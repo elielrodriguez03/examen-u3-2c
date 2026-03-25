@@ -62,7 +62,6 @@ public class MainController {
             actualizarLista();
             return;
         }
-
         if (mensaje == "Error"){
             mostrarMensaje("Pendiente", "Datos incorrectos", Alert.AlertType.INFORMATION);
         }

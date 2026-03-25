@@ -29,7 +29,9 @@ public class TurnoLecturaService {
     }
 
     public String agregar(String nombreAlumno, String libro, String turno) {
-
+        if(nombreAlumno.equals(repository.nombre(nombreAlumno))){
+            return "Error";
+        }
         if(nombreAlumno == null || nombreAlumno.isBlank()){
             return "Error";
         }
