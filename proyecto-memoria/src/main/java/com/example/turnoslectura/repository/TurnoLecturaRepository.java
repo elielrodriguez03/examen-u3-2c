@@ -27,6 +27,15 @@ public class TurnoLecturaRepository {
         }
         return null;
     }
+    public String nombre(String nombreAlumno) {
+        for (int i = 0; i < registros.size(); i++) {
+            TurnoLectura actual = registros.get(i);
+            if (actual.getNombreAlumno().equalsIgnoreCase(nombreAlumno)) {
+                return actual.getNombreAlumno();
+            }
+        }
+        return null;
+    }
 
     public boolean eliminarPorNombreAlumno(String nombreAlumno) {
         for (int i = 0; i < registros.size(); i++) {

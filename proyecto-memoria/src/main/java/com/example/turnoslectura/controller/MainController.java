@@ -54,12 +54,27 @@ public class MainController {
     @FXML
     public void agregar() {
         // TODO:
+        String nombre = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
+        String mensaje = service.agregar(nombre,libro,turno);
+        if (mensaje == null){
+            actualizarLista();
+            return;
+        }
+
+        if (mensaje == "Error"){
+            mostrarMensaje("Pendiente", "Datos incorrectos", Alert.AlertType.INFORMATION);
+        }
+        txtNombreAlumno.clear();
+        txtLibro.clear();
+        cbTurno.setValue(null);
         // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
         // 2. Enviar esos datos al service.
         // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
         // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
         // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+
     }
 
     @FXML
@@ -87,9 +102,21 @@ public class MainController {
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
         //
         // Flujo esperado:
+        String nuevoNombre = txtNombreAlumno.getText();
+        String nuevoLibro = txtLibro.getText();
+        String nuevoTurno = txtLibro.getText();
+        String mensaje = service.actualizar(nombreOriginal,nuevoNombre,nuevoLibro,nuevoTurno);
+        if(mensaje == null){
+            actualizarLista();
+            txtLibro.clear();
+            txtNombreAlumno.clear();
+            cbTurno.setValue(null);
+            return;
+        }
         // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
         // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
         // 3. Después el usuario modifica los mismos controles: nombre, libro y turno.
+
         // 4. Al presionar Actualizar, se manda al service:
         //      - nombreOriginal
         //      - el nuevo nombre escrito en txtNombreAlumno
@@ -101,7 +128,7 @@ public class MainController {
         //
         // Importante:
         // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
-        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
+        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar esta", Alert.AlertType.INFORMATION);
     }
 
     @FXML
@@ -109,6 +136,16 @@ public class MainController {
         // TODO:
         // DELETE elimina el registro existente, no solo lo limpia de pantalla.
         //
+        String nombre = txtNombreAlumno.getText();
+        String mensaje = service.eliminar(nombre);
+
+        if (mensaje == null){
+            actualizarLista();
+            txtNombreAlumno.clear();
+            txtLibro.clear();
+            cbTurno.setValue(null);
+            return;
+        }
         // Flujo esperado:
         // 1. Tomar el nombre del alumno desde txtNombreAlumno.
         // 2. Mandarlo al service.
