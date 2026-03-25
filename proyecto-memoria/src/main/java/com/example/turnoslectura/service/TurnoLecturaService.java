@@ -59,4 +59,8 @@ public class TurnoLecturaService {
         // 4. Si sí se eliminó, regresar null.
         return "Pendiente implementar método eliminar en service";
     }
+
+    public void agregar(TurnoLectura turnoLectura) {
+
+    }
 }
