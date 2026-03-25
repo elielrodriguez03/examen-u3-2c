@@ -2,172 +2,104 @@ package com.example.turnoslectura.controller;
 
 import com.example.turnoslectura.model.TurnoLectura;
 import com.example.turnoslectura.service.TurnoLecturaService;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-
-import java.util.List;
+import javafx.scene.control.*;
+import javafx.scene.paint.Color;
 
 public class MainController {
 
-    @FXML
-    private TextField txtNombreAlumno;
+    @FXML private TextField txtNombreAlumno, txtLibro;
 
-    @FXML
-    private TextField txtLibro;
+    @FXML private ComboBox<String> cbTurno;
 
-    @FXML
-    private ComboBox<String> cbTurno;
+    @FXML private ListView<TurnoLectura> lvTurnos;
 
-    @FXML
-    private ListView<String> lvRegistros;
+    @FXML private Label lblStatus;
 
     private final TurnoLecturaService service = new TurnoLecturaService();
+    private String nombreOriginal = null;
 
-    // Aquí se debe guardar el nombre original del registro encontrado.
-    // Esta variable es importante para la actualización.
-    private String nombreOriginal;
 
     @FXML
     public void initialize() {
-        cargarTurnos();
-        actualizarLista();
-
-        // Si el alumno selecciona un elemento del ListView,
-        // también puede cargar sus datos en los mismos controles.
-        lvRegistros.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null) {
-                cargarSeleccion(newValue);
-            }
-        });
+        cbTurno.setItems(FXCollections.observableArrayList("Mañana", "Tarde"));
+        lvTurnos.getSelectionModel().selectedItemProperty();
     }
 
-    private void cargarTurnos() {
-        String[] turnos = service.obtenerTurnos();
-        for (int i = 0; i < turnos.length; i++) {
-            cbTurno.getItems().add(turnos[i]);
+    @FXML
+    private void agregar() {
+        boolean exito = service.agregar(txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+        if (exito) {
+            mensaje("Agregado correctamente", Color.GREEN);
+            actualizarLista();
+            limpiar();
+        } else {
+            mensaje("Error: Datos inválidos o nombre repetido", Color.RED);
         }
     }
 
     @FXML
-    public void agregar() {
-        // TODO:
-        // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
-        // 2. Enviar esos datos al service.
-        // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
-        // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
-        // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
-    }
-
-    @FXML
-    public void buscar() {
-        // Este método ya viene resuelto como ejemplo.
-        // Sirve para que entiendan el flujo de búsqueda antes de hacer update y delete.
-        TurnoLectura registro = service.buscarPorNombreAlumno(txtNombreAlumno.getText());
-
-        if (registro == null) {
-            mostrarMensaje("Aviso", "Registro no encontrado", Alert.AlertType.WARNING);
-            return;
+    private void buscar() {
+        TurnoLectura t = service.buscar(txtNombreAlumno.getText());
+        if (t != null) {
+            cargarDatos(t);
+            mensaje("Registro localizado", Color.BLUE);
+        } else {
+            mensaje("No se encontró al alumno", Color.RED);
         }
-
-        txtNombreAlumno.setText(registro.getNombreAlumno());
-        txtLibro.setText(registro.getLibro());
-        cbTurno.setValue(registro.getTurno());
-
-        // Aquí se guarda la referencia lógica del registro original.
-        nombreOriginal = registro.getNombreAlumno();
     }
 
     @FXML
-    public void actualizar() {
-        // TODO:
-        // UPDATE NO AGREGA UN REGISTRO NUEVO.
-        //
-        // Flujo esperado:
-        // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
-        // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
-        // 3. Después el usuario modifica los mismos controles: nombre, libro y turno.
-        // 4. Al presionar Actualizar, se manda al service:
-        //      - nombreOriginal
-        //      - el nuevo nombre escrito en txtNombreAlumno
-        //      - el nuevo libro escrito en txtLibro
-        //      - el nuevo turno del ComboBox
-        // 5. El service debe buscar en la lista el registro que coincida con nombreOriginal.
-        // 6. Si lo encuentra, debe cambiar sus datos.
-        // 7. Luego se debe refrescar el ListView y limpiar los controles.
-        //
-        // Importante:
-        // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
-        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
+    private void actualizar() {
+        boolean exito = service.actualizar(nombreOriginal, txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+        if (exito) {
+            mensaje("Actulizado correcramente" ,Color.GREEN);
+            actualizarLista();
+            limpiar();
+        } else {
+            mensaje("Error: No se pudo actualizar", Color.RED);
+        }
     }
 
     @FXML
-    public void eliminar() {
-        // TODO:
-        // DELETE elimina el registro existente, no solo lo limpia de pantalla.
-        //
-        // Flujo esperado:
-        // 1. Tomar el nombre del alumno desde txtNombreAlumno.
-        // 2. Mandarlo al service.
-        // 3. El service debe buscar ese nombre en la lista.
-        // 4. Si existe, eliminar el objeto de la lista.
-        // 5. Refrescar el ListView.
-        // 6. Limpiar los controles.
-        //
-        // Sugerencia:
-        // También puedes permitir que primero seleccionen un elemento del ListView
-        // y luego presionen Eliminar.
-        mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+    private void eliminar() {
+        boolean exito = service.eliminar(txtNombreAlumno.getText());
+        if (exito) {
+            mensaje("Registro eliminado", Color.ORANGE);
+            actualizarLista();
+            limpiar();
+        } else {
+            mensaje("No existe el registro a eliminar", Color.RED);
+        }
     }
 
     @FXML
-    public void limpiar() {
+    private void limpiar() {
         txtNombreAlumno.clear();
         txtLibro.clear();
         cbTurno.setValue(null);
-        lvRegistros.getSelectionModel().clearSelection();
         nombreOriginal = null;
     }
 
-    // Método de ejemplo resuelto.
-    // Recarga el contenido visual del ListView con lo que haya actualmente en la lista.
+    private void cargarDatos(TurnoLectura t) {
+        txtNombreAlumno.setText(t.getNombreAlumno());
+        txtLibro.setText(t.getLibro());
+        cbTurno.setValue(t.getTurno());
+        nombreOriginal = t.getNombreAlumno();
+    }
+    public MainController(ListView<TurnoLectura> lvTurnos, Label lblStatus) {
+        this.lvTurnos = lvTurnos;
+        this.lblStatus = lblStatus;
+    }
+
     private void actualizarLista() {
-        lvRegistros.getItems().clear();
-        List<TurnoLectura> registros = service.obtenerTodos();
-
-        for (int i = 0; i < registros.size(); i++) {
-            lvRegistros.getItems().add(registros.get(i).toString());
-        }
+        lvTurnos.setItems(FXCollections.observableArrayList(service.listar()));
     }
 
-    // Método de ejemplo resuelto.
-    // Carga en los controles el registro seleccionado desde el ListView.
-    private void cargarSeleccion(String textoSeleccionado) {
-        List<TurnoLectura> registros = service.obtenerTodos();
-
-        for (int i = 0; i < registros.size(); i++) {
-            TurnoLectura actual = registros.get(i);
-
-            if (actual.toString().equals(textoSeleccionado)) {
-                txtNombreAlumno.setText(actual.getNombreAlumno());
-                txtLibro.setText(actual.getLibro());
-                cbTurno.setValue(actual.getTurno());
-
-                // También aquí se guarda el registro original.
-                nombreOriginal = actual.getNombreAlumno();
-                break;
-            }
-        }
-    }
-
-    private void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
-        alert.setHeaderText(null);
-        alert.setContentText(mensaje);
-        alert.showAndWait();
+    private void mensaje(String t, Color c) {
+        lblStatus.setText(t);
+        lblStatus.setTextFill(c);
     }
 }
+

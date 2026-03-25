@@ -1,13 +1,11 @@
 package com.example.turnoslectura.repository;
 
 import com.example.turnoslectura.model.TurnoLectura;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class TurnoLecturaRepository {
 
-    // Lista principal en memoria.
     private final List<TurnoLectura> registros = new ArrayList<>();
 
     public void guardar(TurnoLectura registro) {
