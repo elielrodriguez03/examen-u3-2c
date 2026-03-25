@@ -1,0 +1,6 @@
+com\example\turnoslectura\model\TurnoLectura.class
+module-info.class
+com\example\turnoslectura\repository\TurnoLecturaRepository.class
+com\example\turnoslectura\controller\MainController.class
+com\example\turnoslectura\Main.class
+com\example\turnoslectura\service\TurnoLecturaService.class
