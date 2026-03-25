@@ -53,13 +53,12 @@ public class MainController {
 
     @FXML
     public void agregar() {
-        // TODO:
-        // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
-        // 2. Enviar esos datos al service.
-        // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
-        // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
-        // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+        String nombre = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
+        TurnoLecturaService.agregar(nombre, libro, turno);
+        limpiar();
+        actualizarLista();
     }
 
     @FXML
@@ -83,9 +82,16 @@ public class MainController {
 
     @FXML
     public void actualizar() {
+        String nombre=txtNombreAlumno.getText();
+        String libro=txtLibro.getText();
+        String turno=cbTurno.getValue();
+
+
+        TurnoLecturaService.actualizar(nombreOriginal,nombre, libro, turno);
+        limpiar();
+        actualizarLista();
         // TODO:
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
-        //
         // Flujo esperado:
         // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
         // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
@@ -106,6 +112,10 @@ public class MainController {
 
     @FXML
     public void eliminar() {
+        String nombre=txtNombreAlumno.getText();
+        TurnoLecturaService.eliminar(nombre);
+        limpiar();
+        actualizarLista();
         // TODO:
         // DELETE elimina el registro existente, no solo lo limpia de pantalla.
         //

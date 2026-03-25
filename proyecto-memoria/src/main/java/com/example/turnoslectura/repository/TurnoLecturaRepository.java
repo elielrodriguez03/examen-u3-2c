@@ -38,4 +38,15 @@ public class TurnoLecturaRepository {
         }
         return false;
     }
+
+    public boolean actualizarPorNombreAlumno(String nombreAlumno, TurnoLectura actualizacion) {
+        for (int i = 0; i < registros.size(); i++) {
+            TurnoLectura actual = registros.get(i);
+            if (actual.getNombreAlumno().equalsIgnoreCase(nombreAlumno)) {
+                registros.set(i, actualizacion);
+                return true;
+            }
+        }
+        return false;
+    }
 }
