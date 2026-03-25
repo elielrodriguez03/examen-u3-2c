@@ -2,6 +2,7 @@ package com.example.turnoslectura.controller;
 
 import com.example.turnoslectura.model.TurnoLectura;
 import com.example.turnoslectura.service.TurnoLecturaService;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
@@ -53,21 +54,17 @@ public class MainController {
 
     @FXML
     public void agregar() {
-        // TODO:
-        // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
-        // 2. Enviar esos datos al service.
-        // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
-        // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
-        // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+        String nombre = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
+        TurnoLecturaService.agregar(nombre,libro,turno);
+        limpiar();
+        actualizarLista();
     }
 
     @FXML
     public void buscar() {
-        // Este método ya viene resuelto como ejemplo.
-        // Sirve para que entiendan el flujo de búsqueda antes de hacer update y delete.
         TurnoLectura registro = service.buscarPorNombreAlumno(txtNombreAlumno.getText());
-
         if (registro == null) {
             mostrarMensaje("Aviso", "Registro no encontrado", Alert.AlertType.WARNING);
             return;
@@ -77,50 +74,26 @@ public class MainController {
         txtLibro.setText(registro.getLibro());
         cbTurno.setValue(registro.getTurno());
 
-        // Aquí se guarda la referencia lógica del registro original.
         nombreOriginal = registro.getNombreAlumno();
     }
 
     @FXML
     public void actualizar() {
-        // TODO:
-        // UPDATE NO AGREGA UN REGISTRO NUEVO.
-        //
-        // Flujo esperado:
-        // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
-        // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
-        // 3. Después el usuario modifica los mismos controles: nombre, libro y turno.
-        // 4. Al presionar Actualizar, se manda al service:
-        //      - nombreOriginal
-        //      - el nuevo nombre escrito en txtNombreAlumno
-        //      - el nuevo libro escrito en txtLibro
-        //      - el nuevo turno del ComboBox
-        // 5. El service debe buscar en la lista el registro que coincida con nombreOriginal.
-        // 6. Si lo encuentra, debe cambiar sus datos.
-        // 7. Luego se debe refrescar el ListView y limpiar los controles.
-        //
-        // Importante:
-        // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
-        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
+        String nombre = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
+
+        TurnoLecturaService.actualizar(nombreOriginal,nombre,libro,turno);
+        limpiar();
+        actualizarLista();
     }
 
     @FXML
     public void eliminar() {
-        // TODO:
-        // DELETE elimina el registro existente, no solo lo limpia de pantalla.
-        //
-        // Flujo esperado:
-        // 1. Tomar el nombre del alumno desde txtNombreAlumno.
-        // 2. Mandarlo al service.
-        // 3. El service debe buscar ese nombre en la lista.
-        // 4. Si existe, eliminar el objeto de la lista.
-        // 5. Refrescar el ListView.
-        // 6. Limpiar los controles.
-        //
-        // Sugerencia:
-        // También puedes permitir que primero seleccionen un elemento del ListView
-        // y luego presionen Eliminar.
-        mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+        String nombre = txtNombreAlumno.getText();
+        TurnoLecturaService.eliminar(nombre);
+        limpiar();
+        actualizarLista();
     }
 
     @FXML
