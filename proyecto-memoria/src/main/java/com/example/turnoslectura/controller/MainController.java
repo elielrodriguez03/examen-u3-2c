@@ -53,13 +53,23 @@ public class MainController {
 
     @FXML
     public void agregar() {
+        try {
+            service.agregar(txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+            actualizarLista();
+            limpiar();
+        }catch (Exception e){
+            mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+
+        }
+
         // TODO:
         // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
         // 2. Enviar esos datos al service.
         // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
         // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
         // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+
+
     }
 
     @FXML
@@ -83,6 +93,24 @@ public class MainController {
 
     @FXML
     public void actualizar() {
+
+
+        if (nombreOriginal == null) {
+
+            mostrarMensaje("nombre vacio","pon un nombre", Alert.AlertType.INFORMATION);
+            return;
+        }
+
+        try {
+            service.actualizar(nombreOriginal, txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+            actualizarLista();
+            limpiar();
+            nombreOriginal = null; // Reiniciamos la variable tras éxito
+        } catch (Exception e) {
+            mostrarMensaje("error al actualizar","error actualizar", Alert.AlertType.INFORMATION);
+        }
+
+
         // TODO:
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
         //
@@ -106,6 +134,16 @@ public class MainController {
 
     @FXML
     public void eliminar() {
+
+        try {
+            service.eliminar(txtNombreAlumno.getText());
+            actualizarLista();
+            limpiar();
+            nombreOriginal = null;
+        } catch (Exception e) {
+            mostrarMensaje("error al eliminar","error al eliminar", Alert.AlertType.INFORMATION);
+        }
+
         // TODO:
         // DELETE elimina el registro existente, no solo lo limpia de pantalla.
         //
@@ -162,12 +200,3 @@ public class MainController {
             }
         }
     }
-
-    private void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
-        alert.setHeaderText(null);
-        alert.setContentText(mensaje);
-        alert.showAndWait();
-    }
-}
