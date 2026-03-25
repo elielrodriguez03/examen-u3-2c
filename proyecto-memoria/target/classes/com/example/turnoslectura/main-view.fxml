@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.turnoslectura.controller.MainController">
+      fx:controller="com.example.turnoslectura.controller.Maincontroller">
     <padding>
         <Insets top="15" right="15" bottom="15" left="15"/>
     </padding>

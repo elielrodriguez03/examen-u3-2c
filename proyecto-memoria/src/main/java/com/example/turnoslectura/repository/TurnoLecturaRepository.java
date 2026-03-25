@@ -10,8 +10,9 @@ public class TurnoLecturaRepository {
     // Lista principal en memoria.
     private final List<TurnoLectura> registros = new ArrayList<>();
 
-    public void guardar(TurnoLectura registro) {
+    public Void guardar(TurnoLectura registro) {
         registros.add(registro);
+        return null;
     }
 
     public List<TurnoLectura> obtenerTodos() {

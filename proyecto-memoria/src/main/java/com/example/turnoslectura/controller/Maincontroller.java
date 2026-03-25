@@ -10,7 +10,7 @@ import javafx.scene.control.TextField;
 
 import java.util.List;
 
-public class MainController {
+public class Maincontroller {
 
     @FXML
     private TextField txtNombreAlumno;
@@ -53,14 +53,27 @@ public class MainController {
 
     @FXML
     public void agregar() {
-        // TODO:
+        String nombre = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
+
+        boolean agregado = TurnoLecturaService.agregar(nombre.trim(), libro.trim(), turno);
+
+        if (agregado) {
+            actualizarLista();
+            limpiar();
+        } else {
+            mostrarMensaje("Pendiente", "Completa la lógica de Agregar",Alert.AlertType.INFORMATION);
+        }
+    }
+
+    // TODO:
         // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
         // 2. Enviar esos datos al service.
         // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
         // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
-        // 5. Limpiar los controles.
-        mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
-    }
+        // 5. Limpiar los controles. mainControllers("Pendiente", "Completa la lógica de Agregar",Alert.AlertType.INFORMATION);
+
 
     @FXML
     public void buscar() {
@@ -83,6 +96,22 @@ public class MainController {
 
     @FXML
     public void actualizar() {
+
+        String nuevoNombre = txtNombreAlumno.getText();
+        String nuevoLibro = txtLibro.getText();
+        String nuevoTurno = cbTurno.getValue();
+
+
+        boolean actualizado = TurnoLecturaService.actualizar(nombreOriginal, nuevoNombre.trim(), nuevoLibro.trim(), nuevoTurno);
+
+        if (actualizado) {
+            actualizarLista();
+            limpiar();
+            nombreOriginal = null;
+        } else {
+            mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
+        }
+    }
         // TODO:
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
         //
@@ -100,12 +129,24 @@ public class MainController {
         // 7. Luego se debe refrescar el ListView y limpiar los controles.
         //
         // Importante:
-        // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
-        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
-    }
+        // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
 
     @FXML
     public void eliminar() {
+        String nombre = txtNombreAlumno.getText();
+
+
+        boolean eliminado = TurnoLecturaService.eliminar(nombre.trim());
+
+        if (eliminado) {
+            actualizarLista();
+            limpiar();
+            nombreOriginal = null;
+        } else {
+            mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+        }
+    }
+
         // TODO:
         // DELETE elimina el registro existente, no solo lo limpia de pantalla.
         //
@@ -119,9 +160,8 @@ public class MainController {
         //
         // Sugerencia:
         // También puedes permitir que primero seleccionen un elemento del ListView
-        // y luego presionen Eliminar.
-        mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
-    }
+        // y luego presionen Eliminar. mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+
 
     @FXML
     public void limpiar() {
@@ -134,6 +174,7 @@ public class MainController {
 
     // Método de ejemplo resuelto.
     // Recarga el contenido visual del ListView con lo que haya actualmente en la lista.
+
     private void actualizarLista() {
         lvRegistros.getItems().clear();
         List<TurnoLectura> registros = service.obtenerTodos();
