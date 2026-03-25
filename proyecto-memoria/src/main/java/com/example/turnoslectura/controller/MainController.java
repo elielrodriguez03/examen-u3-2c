@@ -8,6 +8,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
+import java.lang.module.FindException;
+import java.net.BindException;
 import java.util.List;
 
 public class MainController {
@@ -37,6 +39,7 @@ public class MainController {
 
         // Si el alumno selecciona un elemento del ListView,
         // también puede cargar sus datos en los mismos controles.
+
         lvRegistros.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 cargarSeleccion(newValue);
@@ -58,6 +61,15 @@ public class MainController {
         // 2. Enviar esos datos al service.
         // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
         // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
+        try {
+
+            service.agregar(txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+            actualizarLista();
+            limpiar();
+
+        } catch (Exception e) {
+            throw new IllegalArgumentException("No se pudo agregar");
+        }
         // 5. Limpiar los controles.
         mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
     }
@@ -101,6 +113,15 @@ public class MainController {
         //
         // Importante:
         // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
+
+
+        int index = lvRegistros.getSelectionModel().getSelectedIndex();
+
+        service.actualizar(index, nombreOriginal, txtNombreAlumno.getText(), txtLibro.getText(), cbTurno.getValue());
+
+        actualizarLista();
+        limpiar();
+
         mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
     }
 
@@ -117,6 +138,13 @@ public class MainController {
         // 5. Refrescar el ListView.
         // 6. Limpiar los controles.
         //
+
+        int index = lvRegistros.getSelectionModel().getSelectedIndex();
+
+        service.eliminar(index, nombreOriginal);
+
+        actualizarLista();
+
         // Sugerencia:
         // También puedes permitir que primero seleccionen un elemento del ListView
         // y luego presionen Eliminar.
