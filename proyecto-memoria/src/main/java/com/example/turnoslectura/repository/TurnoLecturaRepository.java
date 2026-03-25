@@ -1,13 +1,11 @@
 package com.example.turnoslectura.repository;
 
 import com.example.turnoslectura.model.TurnoLectura;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class TurnoLecturaRepository {
 
-    // Lista principal en memoria.
     private final List<TurnoLectura> registros = new ArrayList<>();
 
     public void guardar(TurnoLectura registro) {
@@ -19,8 +17,7 @@ public class TurnoLecturaRepository {
     }
 
     public TurnoLectura buscarPorNombreAlumno(String nombreAlumno) {
-        for (int i = 0; i < registros.size(); i++) {
-            TurnoLectura actual = registros.get(i);
+        for (TurnoLectura actual : registros) {
             if (actual.getNombreAlumno().equalsIgnoreCase(nombreAlumno)) {
                 return actual;
             }
@@ -29,13 +26,17 @@ public class TurnoLecturaRepository {
     }
 
     public boolean eliminarPorNombreAlumno(String nombreAlumno) {
+        return registros.removeIf(r -> r.getNombreAlumno().equalsIgnoreCase(nombreAlumno));
+    }
+
+    public boolean actualizarPorNombreAlumno(String nombreOriginal, TurnoLectura nuevoRegistro) {
         for (int i = 0; i < registros.size(); i++) {
-            TurnoLectura actual = registros.get(i);
-            if (actual.getNombreAlumno().equalsIgnoreCase(nombreAlumno)) {
-                registros.remove(i);
+            if (registros.get(i).getNombreAlumno().equalsIgnoreCase(nombreOriginal)) {
+                registros.set(i, nuevoRegistro);
                 return true;
             }
         }
         return false;
     }
 }
+
