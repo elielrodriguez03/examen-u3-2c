@@ -1,8 +1,8 @@
 package com.example.turnoslectura.model;
 
 public class TurnoLectura {
-    private static String nombreAlumno;
-    private static String libro;
+    private String nombreAlumno;
+    private String libro;
     private String turno;
 
     public TurnoLectura() {
@@ -14,7 +14,7 @@ public class TurnoLectura {
         this.turno = turno;
     }
 
-    public static String getNombreAlumno() {
+    public String getNombreAlumno() {
         return nombreAlumno;
     }
 
@@ -22,7 +22,7 @@ public class TurnoLectura {
         this.nombreAlumno = nombreAlumno;
     }
 
-    public static String getLibro() {
+    public String getLibro() {
         return libro;
     }
 

@@ -1,7 +1,6 @@
 package com.example.turnoslectura.controller;
 
 import com.example.turnoslectura.model.TurnoLectura;
-import com.example.turnoslectura.repository.TurnoLecturaRepository;
 import com.example.turnoslectura.service.TurnoLecturaService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -10,7 +9,6 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
 import java.util.List;
-import java.util.jar.Attributes;
 
 public class MainController {
 
@@ -27,7 +25,7 @@ public class MainController {
     private ListView<String> lvRegistros;
 
     String [] turno1={"Mañana","Tarde"};
-     public  TurnoLecturaService service = new TurnoLecturaService();
+    public TurnoLecturaService service = new TurnoLecturaService();
 
     // Aquí se debe guardar el nombre original del registro encontrado.
     // Esta variable es importante para la actualización.
@@ -57,20 +55,31 @@ public class MainController {
 
     @FXML
     public void agregar(String nombre,String txtLibroo,String cmbTurnoo) {
-        TurnoLecturaRepository lectura;
-        lectura = TurnoLecturaRepository.class.cast(txtLibro.getText(), txtLibro.getText(), cbTurno.setItems);
-        if (nombre.equals(TurnoLectura.getNombreAlumno()) || txtLibroo.equals(TurnoLectura.getLibro()) || cbTurno.equals(s1.getTurno()))
+        // TODO:
+        // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
+        String nombreAlumno = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
 
-            txtNombreAlumno.setText(nombre);
-            // TODO:
-            // 1. Leer los datos de txtNombreAlumno, txtLibro y cbTurno.
-            // 2. Enviar esos datos al service.
-            // 3. Si el service regresa un mensaje de error, mostrarlo con mostrarMensaje(...).
-            // 4. Si todo sale bien, refrescar el ListView con actualizarLista().
-            // 5. Limpiar los controles.
+        // Validación básica
+        if (nombreAlumno.isEmpty() || libro.isEmpty() || turno == null) {
+            mostrarMensaje("Error", "Todos los campos son obligatorios", Alert.AlertType.ERROR);
+            return;
+        }
 
+        // 2. Enviar esos datos al service.
+        String resultado = service.agregar(nombreAlumno, libro, turno);
 
-            mostrarMensaje("Pendiente", "Completa la lógica de Agregar", Alert.AlertType.INFORMATION);
+        // 3. Si el service regresa un mensaje de error, mostrarlo
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+        } else {
+            // 4. Refrescar lista
+            actualizarLista();
+            // 5. Limpiar
+            limpiar();
+            mostrarMensaje("Éxito", "Registro agregado correctamente", Alert.AlertType.INFORMATION);
+        }
     }
 
     @FXML
@@ -98,23 +107,31 @@ public class MainController {
         // UPDATE NO AGREGA UN REGISTRO NUEVO.
         //
 
-
-        // Flujo esperado:
-        // 1. Primero el usuario debe buscar por nombre o seleccionar un elemento del ListView.
-        // 2. Cuando eso ocurre, nombreOriginal debe guardar el nombre del registro original.
-        // 3. Después el usuario modifica los mismos controles: nombre, libro y turno.
-        // 4. Al presionar Actualizar, se manda al service:
-        //      - nombreOriginal
-        //      - el nuevo nombre escrito en txtNombreAlumno
-        //      - el nuevo libro escrito en txtLibro
-        //      - el nuevo turno del ComboBox
-        // 5. El service debe buscar en la lista el registro que coincida con nombreOriginal.
-        // 6. Si lo encuentra, debe cambiar sus datos.
-        // 7. Luego se debe refrescar el ListView y limpiar los controles.
-        //
         // Importante:
         // Si nombreOriginal es null, significa que no se ha buscado ni seleccionado ningún registro.
-        mostrarMensaje("Pendiente", "Completa la lógica de Actualizar", Alert.AlertType.INFORMATION);
+        if (nombreOriginal == null) {
+            mostrarMensaje("Error", "Primero debes buscar o seleccionar un registro", Alert.AlertType.ERROR);
+            return;
+        }
+
+        String nombre = txtNombreAlumno.getText();
+        String libro = txtLibro.getText();
+        String turno = cbTurno.getValue();
+
+        if (nombre.isEmpty() || libro.isEmpty() || turno == null) {
+            mostrarMensaje("Error", "Todos los campos son obligatorios", Alert.AlertType.ERROR);
+            return;
+        }
+
+        String resultado = service.actualizar(nombreOriginal, nombre, libro, turno);
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+        } else {
+            actualizarLista();
+            limpiar();
+            mostrarMensaje("Éxito", "Registro actualizado correctamente", Alert.AlertType.INFORMATION);
+        }
     }
 
     @FXML
@@ -133,7 +150,23 @@ public class MainController {
         // Sugerencia:
         // También puedes permitir que primero seleccionen un elemento del ListView
         // y luego presionen Eliminar.
-        mostrarMensaje("Pendiente", "Completa la lógica de Eliminar", Alert.AlertType.INFORMATION);
+
+        String nombre = txtNombreAlumno.getText();
+
+        if (nombre.isEmpty()) {
+            mostrarMensaje("Error", "Selecciona o escribe un nombre", Alert.AlertType.ERROR);
+            return;
+        }
+
+        String resultado = service.eliminar(nombre);
+
+        if (resultado != null) {
+            mostrarMensaje("Error", resultado, Alert.AlertType.ERROR);
+        } else {
+            actualizarLista();
+            limpiar();
+            mostrarMensaje("Éxito", "Registro eliminado correctamente", Alert.AlertType.INFORMATION);
+        }
     }
 
     @FXML
@@ -185,6 +218,3 @@ public class MainController {
         alert.showAndWait();
     }
 }
-
-
-
